@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis report - {{ file_name }}</title>
+  <style>
+    :root { color-scheme: light; --ink: #302722; --muted: #75665d; --peach: #bd6848; --line: #eadfd8; --paper: #fffdfa; }
+    body { background: #fbf7f3; color: var(--ink); font: 15px/1.55 Arial, sans-serif; margin: 0; }
+    main { margin: 0 auto; max-width: 1100px; padding: 42px 24px 64px; }
+    header, section, article { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin: 0 0 18px; padding: 22px; }
+    .eyebrow { color: var(--peach); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: 34px; letter-spacing: -.04em; margin: 8px 0; }
+    h2 { font-size: 20px; margin: 0 0 14px; }
+    h3 { font-size: 17px; margin: 0 0 8px; }
+    p, small { color: var(--muted); }
+    .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .kpi { background: #fff8f3; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .value { color: var(--ink); font-size: 24px; font-weight: 700; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .insight { border-left: 3px solid var(--peach); margin: 14px 0; padding: 2px 0 2px 14px; }
+    .evidence { color: var(--ink); font-weight: 700; }
+    .chart { margin: 18px 0; overflow-x: auto; }
+    @media print { body { background: white; } main { padding: 0; } header, section, article { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Data analyst agent · verified report</div>
+    <h1>Analysis report</h1>
+    <p><strong>{{ file_name }}</strong> · {{ data_scope }}</p>
+    <p><strong>Analysis objective:</strong> {{ business_goal }}</p>
+  </header>
+
+  <section>
+    <h2>Summary measures</h2>
+    <div class="kpis">
+      {% for result in kpis %}
+      <div class="kpi">
+        <div>{{ result.title }}</div>
+        <div class="value">{% if result.value is not none %}{{ format_number(result.value) }}{% else %}N/A{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence-based findings</h2>
+    {% for insight in insights %}
+    <article class="insight">
+      <h3>{{ insight.title }}</h3>
+      <p class="evidence">{{ insight.evidence_label }}: {{ format_number(insight.value) }} <small>· verified against {{ insight.result_id }}</small></p>
+      <p><strong>Why it matters:</strong> {{ insight.why_it_matters }}</p>
+      <p><strong>Recommended action:</strong> {{ insight.recommended_action }}</p>
+      <small>Computed on {{ insight.data_scope }}</small>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if charts %}
+  <section>
+    <h2>Interactive charts</h2>
+    {% for chart in charts %}<div class="chart">{{ chart }}</div>{% endfor %}
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Data quality</h2>
+    <table>
+      <tbody>
+        <tr><th>Rows</th><td>{{ profile.row_count }}</td></tr>
+        <tr><th>Columns</th><td>{{ profile.column_count }}</td></tr>
+        <tr><th>Missing cells</th><td>{{ profile.missing_cells }}</td></tr>
+        <tr><th>Duplicate rows</th><td>{{ profile.duplicate_rows }}</td></tr>
+        <tr><th>Numeric outliers flagged</th><td>{{ profile.columns | sum(attribute="outlier_count") }}</td></tr>
+      </tbody>
+    </table>
+    <p>Outliers are retained. Correlations describe associations and are not causal claims.</p>
+  </section>
+
+  <section>
+    <h2>Cleaning log</h2>
+    {% if cleaning_log %}
+    <table>
+      <thead><tr><th>Action</th><th>Column</th><th>Details</th><th>Affected rows</th></tr></thead>
+      <tbody>
+        {% for entry in cleaning_log %}
+        <tr><td>{{ entry.action }}</td><td>{{ entry.column or "Dataset" }}</td><td>{{ entry.details }}</td><td>{{ entry.affected_rows }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No cleaning changes were required.</p>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
