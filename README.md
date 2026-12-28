@@ -50,6 +50,9 @@ Users upload a structured dataset and ask questions in plain language. Specialis
 - Report generation
 
 The project explores how Generative AI and Agentic AI can automate traditional data science workflows.
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/ad301133-e885-40cf-9bf1-b80d16bf72c2" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/12c69a48-12ad-4aa0-980b-16775a767c70" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/3c804d65-d834-4e59-ae0c-ddc7a01c85be" />
 
 ---
 
@@ -162,7 +165,7 @@ A shared workflow state lets agents communicate with each other. Conditional rou
 | **Python** | Core application development |
 | **LangGraph** | Agent orchestration and workflow management |
 | **LangChain** | LLM integration and tool development |
-| **OpenAI API** | Language model integration |
+| **OpenRouter API** | Language model integration |
 | **Pandas** | Data manipulation and analysis |
 | **NumPy** | Numerical computation |
 | **Plotly** | Interactive data visualisation |
